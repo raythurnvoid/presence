@@ -181,7 +181,7 @@ export class Presence<
    * List all sessions (browser tabs/connections) in a room.
    */
   async listSessions(
-    ctx: RunQueryCtx,
+    ctx: QueryCtx,
     roomToken: string,
     limit: number = 104
   ): Promise<Array<{ sessionId: string; userId: UserId }>> {
@@ -193,14 +193,14 @@ export class Presence<
   /**
    * Get all session data for a room.
    */
-  async getSessionsData(ctx: RunQueryCtx, roomToken: string): Promise<Record<string, any>> {
+  async getSessionsData(ctx: QueryCtx, roomToken: string): Promise<Record<string, any>> {
     return ctx.runQuery(this.component.public.getSessionsData, { roomToken });
   }
 
   /**
    * Set session data for a room. Upserts if data already exists.
    */
-  async setSessionData(ctx: RunMutationCtx, sessionToken: string, data: any): Promise<null> {
+  async setSessionData(ctx: MutationCtx, sessionToken: string, data: any): Promise<null> {
     return ctx.runMutation(this.component.public.setSessionData, { sessionToken, data });
   }
 
@@ -208,7 +208,7 @@ export class Presence<
    * Remove session data for a room.
    */
   async removeSessionData(
-    ctx: RunMutationCtx,
+    ctx: MutationCtx,
     roomToken: string,
     sessionId: string
   ): Promise<null> {
