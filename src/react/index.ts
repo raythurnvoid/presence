@@ -161,7 +161,8 @@ export function usePresence(options: UsePresenceOptions) {
     if (intervalRef.current) {
       clearInterval(intervalRef.current);
     }
-    intervalRef.current = setInterval(sendHeartbeat, interval);
+    // A page can load in a hidden tab. Then `handleVisibility` starts the interval when the user shows the tab.
+    intervalRef.current = document.hidden ? null : setInterval(sendHeartbeat, interval);
 
     // Handle page unload.
     const handleUnload = () => {
